@@ -1,0 +1,23 @@
+groups:
+  - name: warehouse-consumer
+    rules:
+      - alert: ConsumerLagHigh
+        expr: sum(consumer_lag) > 50
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Consumer отстаёт: lag {{ $value }} сообщений"
+      - alert: ConsumerDown
+        expr: up{job="warehouse-consumer"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Consumer не отдаёт метрики (остановлен или упал)"
+      - alert: CassandraWriteErrors
+        expr: increase(cassandra_write_errors_total[5m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "Ошибки записи в Cassandra за последние 5 минут"

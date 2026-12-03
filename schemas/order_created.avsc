@@ -1,0 +1,52 @@
+{
+  "type": "record",
+  "name": "OrderCreated",
+  "namespace": "com.warehouse.events",
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "string",
+      "doc": "Уникальный id события (UUID), ключ идемпотентности"
+    },
+    {
+      "name": "event_type",
+      "type": "string"
+    },
+    {
+      "name": "event_timestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Время операции на складе (не время отправки)"
+    },
+    {
+      "name": "order_id",
+      "type": "string"
+    },
+    {
+      "name": "items",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "OrderItem",
+          "fields": [
+            {
+              "name": "product_id",
+              "type": "string"
+            },
+            {
+              "name": "zone_id",
+              "type": "string"
+            },
+            {
+              "name": "quantity",
+              "type": "int"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

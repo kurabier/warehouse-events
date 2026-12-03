@@ -1,0 +1,24 @@
+import os
+
+
+def _env(name: str, default: str) -> str:
+    return os.getenv(name, default)
+
+
+KAFKA_BOOTSTRAP_SERVERS = _env("KAFKA_BOOTSTRAP_SERVERS", "localhost:29092")
+SCHEMA_REGISTRY_URL = _env("SCHEMA_REGISTRY_URL", "http://localhost:8081")
+KAFKA_TOPIC = _env("KAFKA_TOPIC", "warehouse-events")
+KAFKA_DLQ_TOPIC = _env("KAFKA_DLQ_TOPIC", "warehouse-events-dlq")
+KAFKA_GROUP_ID = _env("KAFKA_GROUP_ID", "warehouse-state-consumer")
+
+CASSANDRA_CONTACT_POINTS = _env("CASSANDRA_CONTACT_POINTS", "localhost").split(",")
+CASSANDRA_PORT = int(_env("CASSANDRA_PORT", "9042"))
+CASSANDRA_LOCAL_DC = _env("CASSANDRA_LOCAL_DC", "dc1")
+CASSANDRA_KEYSPACE = _env("CASSANDRA_KEYSPACE", "warehouse")
+CASSANDRA_REPLICATION_FACTOR = int(_env("CASSANDRA_REPLICATION_FACTOR", "3"))
+CASSANDRA_WRITE_CONSISTENCY = _env("CASSANDRA_WRITE_CONSISTENCY", "QUORUM")
+CASSANDRA_READ_CONSISTENCY = _env("CASSANDRA_READ_CONSISTENCY", "QUORUM")
+
+HTTP_PORT = int(_env("HTTP_PORT", "8000"))
+LAG_REFRESH_SECONDS = float(_env("LAG_REFRESH_SECONDS", "5"))
+RETRY_MAX_BACKOFF_SECONDS = float(_env("RETRY_MAX_BACKOFF_SECONDS", "10"))

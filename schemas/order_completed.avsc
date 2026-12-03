@@ -1,0 +1,28 @@
+{
+  "type": "record",
+  "name": "OrderCompleted",
+  "namespace": "com.warehouse.events",
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "string",
+      "doc": "Уникальный id события (UUID), ключ идемпотентности"
+    },
+    {
+      "name": "event_type",
+      "type": "string"
+    },
+    {
+      "name": "event_timestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Время операции на складе (не время отправки)"
+    },
+    {
+      "name": "order_id",
+      "type": "string"
+    }
+  ]
+}
